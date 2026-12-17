@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	sessionCookie = "olkha_session"
+	sessionCookie = "postopam_session"
 	sessionTTL    = 30 * 24 * time.Hour
 	pbkdf2Rounds  = 100000 // число итераций: чем больше, тем дороже подбор пароля
 )

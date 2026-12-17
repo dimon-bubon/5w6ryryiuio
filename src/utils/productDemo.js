@@ -1,5 +1,5 @@
 // Вывод результатов работы функций из product.js в консоль браузера.
-// Откройте DevTools (F12) → Console → раскройте группу «[Ольха] Функции для товаров».
+// Откройте DevTools (F12) → Console → раскройте группу «[По стопам истории] Функции для товаров».
 
 import { calcDiscount, calcSavings, formatPrice, getBadge, getProductStatus, getShortDescription } from './product';
 
@@ -14,7 +14,7 @@ export function runProductDemo(products) {
   const sale = products.find((item) => item.oldPrice) ?? products[0];
   const first = products[0];
 
-  console.groupCollapsed('%c[Ольха] Функции для товаров', 'color:#2f5d46;font-weight:bold');
+  console.groupCollapsed('%c[По стопам истории] Функции для товаров', 'color:#243b6b;font-weight:bold');
 
   // 1. Типы данных: строки, числа, логические значения, объект
   console.log('1) Объект товара:', first);

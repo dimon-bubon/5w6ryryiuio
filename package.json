@@ -1,6 +1,6 @@
 {
-  "name": "olkha-shop",
-  "description": "Интернет-магазин кофе и чая «Ольха»",
+  "name": "po-stopam-istorii-shop",
+  "description": "Интернет-магазин снаряжения для исторической реконструкции «По стопам истории»",
   "private": true,
   "version": "1.0.0",
   "type": "module",

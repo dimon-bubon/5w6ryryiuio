@@ -427,8 +427,7 @@
 
 .cart-item__category {
   font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--color-muted);
 }
 
@@ -1088,4 +1087,302 @@
   height: 10px;
   margin-top: var(--space-xs);
   accent-color: var(--color-primary);
+}
+
+/* ===============================
+   Подвал: контакты со значками и соцсети
+   =============================== */
+.footer-contacts__list {
+  gap: var(--space-md);
+}
+
+.footer-contacts__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.footer-contacts__list li > span,
+.footer-contacts__list li > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-contacts__icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.footer-contacts__icon--pin,
+.footer-contacts__icon--phone {
+  color: var(--color-danger);
+}
+
+.footer-contacts__icon--clock,
+.footer-contacts__icon--mail {
+  color: var(--color-muted);
+}
+
+.site-footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.site-footer .footer-socials__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-primary);
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-footer .footer-socials__link:hover,
+.site-footer .footer-socials__link:focus-visible {
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background-color: var(--color-primary);
+}
+
+/* ===============================
+   Избранное и сравнение
+   =============================== */
+.product-card__wish {
+  position: absolute;
+  top: calc(var(--space-md) + var(--space-sm));
+  right: calc(var(--space-md) + var(--space-sm));
+  z-index: 2;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.wish-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wish-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.wish-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.wish-btn--fav.is-active {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.wish-btn--cmp.is-active {
+  color: var(--color-on-accent);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.wish-btn--labeled {
+  width: auto;
+  height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.product__wish {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.wish-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.wish-page__bar p {
+  margin: 0;
+}
+
+.compare__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.compare__hint {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+/* Первый столбец с названиями параметров остаётся на месте при горизонтальной прокрутке */
+.compare-table tbody th,
+.compare-table .compare-table__corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 140px;
+  font-weight: 700;
+  background-color: var(--color-surface);
+}
+
+.compare-table tbody tr.is-diff td {
+  background-color: var(--color-surface-accent);
+}
+
+.compare-table td.is-best {
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.compare-table__best {
+  display: inline-block;
+  margin-left: var(--space-xs);
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-on-accent);
+  background-color: var(--color-success);
+  border-radius: var(--radius-sm);
+}
+
+.compare-table__product {
+  position: relative;
+  display: table-cell;
+  font-weight: 400;
+}
+
+.compare-table__product > * {
+  display: block;
+}
+
+.compare-table__media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.compare-table__media img,
+.compare-table__media picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-table__title {
+  margin-bottom: var(--space-xs);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.compare-table__stars {
+  margin-bottom: var(--space-sm);
+  font-size: 14px;
+}
+
+.compare-table__remove {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  z-index: 2;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--color-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.compare-table__remove:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+@media (max-width: 479px) {
+  .icon-button {
+    min-width: 36px;
+    padding: 0 var(--space-xs);
+  }
+}
+
+/* ---------- Яндекс Карта ---------- */
+.ymap__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.ymap__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ymap__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 639px) {
+  .ymap__frame {
+    aspect-ratio: 4 / 3;
+  }
 }

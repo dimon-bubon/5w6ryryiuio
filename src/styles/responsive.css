@@ -689,3 +689,144 @@ button.button {
     bottom: calc(32px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ===============================
+   Мобильная доработка (телефоны до 599px)
+   Шапка в две строки, подвал и каталог сеткой
+   =============================== */
+@media (max-width: 599px) {
+  /* Шапка: название — на своей строке, кнопки — ровным рядом под ним, меню — ниже */
+  .site-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+
+  .site-header .site-logo {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .site-header .site-header__actions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+  }
+
+  .site-header .site-nav {
+    grid-row: 3;
+  }
+
+  /* Подвал: сетка из двух колонок. «О магазине» и «Контакты» — на всю ширину */
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+  }
+
+  .site-footer__about,
+  .footer-catalog,
+  .footer-contacts {
+    grid-column: 1 / -1;
+  }
+
+  /* ссылки каталога — тоже сеткой 2×2 */
+  .site-footer .footer-catalog ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .site-footer__lead {
+    max-width: none;
+  }
+
+  /* Каталог: две карточки в ряд, карточка компактнее */
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .products-grid .product-card {
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+  }
+
+  .products-grid .product-card__title {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .products-grid .product-card__category,
+  .products-grid .product-card__rating-count {
+    font-size: 12px;
+  }
+
+  .products-grid .product-card__rating {
+    flex-wrap: wrap;
+    gap: 2px var(--space-xs);
+  }
+
+  /* описание убираем в 3 строки, чтобы карточки были одной высоты */
+  .products-grid .product-card__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  .products-grid .product-card__price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-size: 15px;
+  }
+
+  /* кнопки — столбиком на всю ширину карточки */
+  .products-grid .product-card__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+
+  .products-grid .product-card__actions > * {
+    grid-column: 1;
+  }
+
+  .products-grid .product-card__actions .button,
+  .products-grid .product-card__actions .qty-stepper {
+    width: 100%;
+    min-width: 0;
+    padding-left: var(--space-xs);
+    padding-right: var(--space-xs);
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  /* сердечко и «сравнить» чуть меньше, чтобы не закрывать фото */
+  .product-card__wish {
+    top: var(--space-md);
+    right: var(--space-md);
+    flex-direction: column; /* столбиком, чтобы не закрывать бейдж «Скидка» */
+    gap: 4px;
+  }
+
+  .product-card__wish .wish-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .products-grid .product-card__badge {
+    font-size: 11px;
+  }
+}
+
+/* Самые узкие экраны (320px): бейдж компактнее, чтобы не уходить под кнопки сердечка и сравнения */
+@media (max-width: 359px) {
+  .products-grid .product-card__badge {
+    padding: 2px 5px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}

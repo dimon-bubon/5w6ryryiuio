@@ -178,7 +178,7 @@ function OrderDialogContent({ product, onClose }) {
           <SelectField form={form} name="topic" label="Тема обращения" required>
             <option value="">Выберите тему</option>
             <option value="product">Заказ товара</option>
-            <option value="consultation">Запись на мастер-класс</option>
+            <option value="consultation">Запись на услугу</option>
             <option value="delivery">Вопрос по доставке</option>
           </SelectField>
           <TextArea

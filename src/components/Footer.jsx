@@ -1,7 +1,10 @@
 import { Link } from '../router';
 import { CATEGORIES } from '../data/products';
 import { SITE } from '../data/site';
+import { ClockIcon, MailIcon, PhoneIcon, PinIcon, TelegramIcon, VkIcon, YoutubeIcon } from './Icons';
 import { LogoMark } from './Logo';
+
+const SOCIAL_ICONS = { vk: VkIcon, telegram: TelegramIcon, youtube: YoutubeIcon };
 
 export default function Footer() {
   return (
@@ -13,11 +16,11 @@ export default function Footer() {
             <span>{SITE.name}</span>
           </p>
           <p className="site-footer__lead">
-            Обжариваем кофе небольшими партиями, подбираем чай у проверенных поставщиков и учим заваривать дома.
+            Шьём, куём и собираем снаряжение для живой истории. К каждой вещи — источник, по которому она сделана.
           </p>
         </div>
 
-        <nav aria-label="Каталог в подвале">
+        <nav className="footer-catalog" aria-label="Каталог в подвале">
           <h2>Каталог</h2>
           <ul>
             {CATEGORIES.map((category) => (
@@ -30,23 +33,45 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Информация в подвале">
-          <h2>Покупателям</h2>
-          <ul>
-            <li><Link to="/about">О нас</Link></li>
-            <li><Link to="/delivery">Доставка и оплата</Link></li>
-            <li><Link to="/contacts">Контакты</Link></li>
-            <li><Link to="/account">Личный кабинет</Link></li>
-          </ul>
-        </nav>
-
-        <div>
+        <div className="footer-contacts">
           <h2>Контакты</h2>
-          <ul>
-            <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
-            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li>{SITE.address}</li>
-            <li>{SITE.hours}</li>
+          <ul className="footer-contacts__list">
+            <li>
+              <PinIcon className="footer-contacts__icon footer-contacts__icon--pin" />
+              <Link to="/contacts" state={{ anchor: 'map' }}>{SITE.address}</Link>
+            </li>
+            <li>
+              <PhoneIcon className="footer-contacts__icon footer-contacts__icon--phone" />
+              <a href={SITE.phoneHref}>{SITE.phone}</a>
+            </li>
+            <li>
+              <ClockIcon className="footer-contacts__icon footer-contacts__icon--clock" />
+              <span>{SITE.hours}</span>
+            </li>
+            <li>
+              <MailIcon className="footer-contacts__icon footer-contacts__icon--mail" />
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+          </ul>
+
+          <ul className="footer-socials" aria-label="Мы в соцсетях">
+            {SITE.socials.map((social) => {
+              const Icon = SOCIAL_ICONS[social.id];
+              return (
+                <li key={social.id}>
+                  <a
+                    className="footer-socials__link"
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                  >
+                    <Icon />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

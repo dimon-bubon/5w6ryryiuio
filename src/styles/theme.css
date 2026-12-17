@@ -8,28 +8,30 @@
 :root {
   color-scheme: light;
   --color-on-accent: #ffffff; /* цвет текста на акцентном фоне (кнопки, бейджи) */
-  --color-star-control: #8c7f70; /* пустая звезда в форме отзыва: контраст ≥ 3:1 (нужно для элементов управления) */
+  --color-star-control: #7b8190; /* пустая звезда в форме отзыва: контраст ≥ 3:1 (нужно для элементов управления) */
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark; /* родные элементы браузера (полосы прокрутки, выбор даты) тоже тёмные */
 
-  --color-bg: #14110e;
-  --color-text: #f1eadf;
-  --color-muted: #a89c8d;
-  --color-primary: #86c9a3;
-  --color-primary-dark: #a8dcbd; /* при наведении в тёмной теме акцент светлеет */
-  --color-border: #3a322a;
-  --color-surface: #1d1914;
-  --color-surface-accent: #1f2a22;
-  --color-danger: #ff9c85;
-  --color-success: #7fd39a;
-  --color-success-bg: #16281d;
+  --color-bg: #111620;
+  --color-text: #ebe7da;
+  --color-muted: #9ba2b0;
+  --color-primary: #d6b469;
+  --color-primary-dark: #e8cc8c; /* при наведении в тёмной теме акцент светлеет */
+  --color-border: #2a3243;
+  --color-surface: #171d29;
+  --color-surface-accent: #1c2433;
+  --color-danger: #ff9a90;
+  --color-success: #86cf9a;
+  --color-success-bg: #15281c;
   --color-warning: #f2b45a;
-  --color-star: #f0a64a;
-  --color-star-empty: #4a4136;
-  --color-on-accent: #0f1f17; /* на светлом акценте читается тёмный текст */
-  --color-star-control: #8a7d6d;
+  --color-star: #e0b04f;
+  --color-star-empty: #3a4254;
+  --color-on-accent: #1b1608; /* на светлом акценте читается тёмный текст */
+  --color-star-control: #7e879a;
+  --color-brass: #d6b469;
+  --hero-bg: #1a2336;
 }
 
 /* Выбор оценки в форме отзыва: пустые звёзды должны быть различимы на фоне */

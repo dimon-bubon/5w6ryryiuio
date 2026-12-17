@@ -34,7 +34,7 @@ function matches(product, filters, skip) {
 }
 
 export default function Catalog() {
-  usePageTitle('Каталог', 'Кофе, чай, посуда для заваривания и мастер-классы. Фильтры по категории и цене.');
+  usePageTitle('Каталог', 'Обмундирование, оружие и амуниция, походное снаряжение и услуги для реконструкторов. Фильтры по категории и цене.');
   const location = useLocation();
   // Ссылки с главной и из подвала открывают каталог сразу с нужной категорией (state.category)
   const [filters, setFilters] = useState(() => ({ ...INITIAL, category: location.state?.category ?? 'all' }));

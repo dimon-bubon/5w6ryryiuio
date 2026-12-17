@@ -2,15 +2,17 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from '../router';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 import { withCount } from '../utils/format';
 import { AnchorLink } from './Links';
 import Logo from './Logo';
-import { CartIcon, CloseIcon, MenuIcon, UserIcon } from './Icons';
+import { CartIcon, CloseIcon, CompareIcon, HeartIcon, MenuIcon, UserIcon } from './Icons';
 import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const { user } = useAuth();
   const { count } = useCart();
+  const { favorites, compare } = useWishlist();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -32,6 +34,24 @@ export default function Header() {
 
         <div className="site-header__actions">
           <ThemeToggle />
+
+          <Link
+            className="icon-button"
+            to="/favorites"
+            aria-label={favorites.length ? `Избранное, ${withCount(favorites.length, ['товар', 'товара', 'товаров'])}` : 'Избранное, пока пусто'}
+          >
+            <HeartIcon />
+            {favorites.length > 0 && <span className="icon-button__badge" data-testid="fav-badge">{favorites.length}</span>}
+          </Link>
+
+          <Link
+            className="icon-button"
+            to="/compare"
+            aria-label={compare.length ? `Сравнение, ${withCount(compare.length, ['товар', 'товара', 'товаров'])}` : 'Сравнение, пока пусто'}
+          >
+            <CompareIcon />
+            {compare.length > 0 && <span className="icon-button__badge" data-testid="cmp-badge">{compare.length}</span>}
+          </Link>
 
           <Link
             className="icon-button"
