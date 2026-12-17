@@ -8,62 +8,53 @@ import fs from 'node:fs';
 const OUT = 'images-src/placeholders';
 fs.mkdirSync(OUT, { recursive: true });
 
-// Цвета фона по категориям (тёплые, под фирменную палитру)
+// Цвета фона по категориям: [светлый, средний, цвет рисунка]
 const PALETTE = {
-  coffee: ['#f3e3d0', '#d9b48a', '#5a3a22'],
-  tea: ['#e4eddc', '#a9c49a', '#2f5d46'],
-  gear: ['#e9e6e1', '#bdb6ab', '#3b3631'],
-  classes: ['#f6e6d8', '#e0b08a', '#7a3f1d'],
+  uniform: ['#e4e8f0', '#9fadc8', '#1f2f57'],
+  arms: ['#e8e8e5', '#b1b5bd', '#2b3140'],
+  kit: ['#e9e5d6', '#bcae88', '#4a3b1e'],
+  services: ['#efe3dd', '#d3a99c', '#7a2a26'],
 };
+const PAPER = '#fbfaf5';
 
-// Пиктограммы категорий, рисуются в системе координат 0..100
+// Пиктограммы категорий в системе координат 0..100
 const ICONS = {
-  // кофейные зёрна
-  coffee: (c) => `
-    <g fill="${c}">
-      <ellipse cx="38" cy="52" rx="17" ry="24" transform="rotate(-28 38 52)"/>
-      <ellipse cx="64" cy="46" rx="15" ry="21" transform="rotate(24 64 46)" opacity=".85"/>
-      <ellipse cx="55" cy="72" rx="13" ry="18" transform="rotate(70 55 72)" opacity=".7"/>
+  // треуголка с кокардой и тремя пуговицами
+  uniform: (c) => `
+    <path d="M4 54C20 22 80 22 96 54C80 40 64 38 50 40C36 38 20 40 4 54z" fill="${c}"/>
+    <path d="M4 54C20 40 36 38 50 40C64 38 80 40 96 54" fill="none" stroke="#d6b469" stroke-width="2.4"/>
+    <circle cx="50" cy="31" r="5.5" fill="${PAPER}"/><circle cx="50" cy="31" r="2.4" fill="#a83a34"/>
+    <g fill="${c}" opacity=".85"><circle cx="30" cy="80" r="6"/><circle cx="50" cy="80" r="6"/><circle cx="70" cy="80" r="6"/></g>
+    <g fill="${PAPER}"><circle cx="30" cy="80" r="2"/><circle cx="50" cy="80" r="2"/><circle cx="70" cy="80" r="2"/></g>`,
+  // скрещённые сабли
+  arms: (c) => `
+    <g stroke="${c}" stroke-linecap="round" fill="none">
+      <path d="M18 82L78 18" stroke-width="6"/><path d="M82 82L22 18" stroke-width="6"/>
+      <path d="M14 64l14 14M86 64L72 78" stroke-width="5"/>
+      <path d="M8 90l8-8M92 90l-8-8" stroke-width="8"/>
     </g>
-    <g fill="none" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round">
-      <path d="M31 36q10 14 2 34" transform="rotate(-28 38 52)"/>
-      <path d="M59 31q9 12 1 28" transform="rotate(24 64 46)"/>
-    </g>`,
-  // чайные листья
-  tea: (c) => `
-    <g fill="${c}">
-      <path d="M50 82V46"/>
-      <path d="M50 52C28 52 16 38 16 20c22 0 34 14 34 32z"/>
-      <path d="M50 66c20 0 33-12 36-30-22 0-36 12-36 30z" opacity=".85"/>
-    </g>
-    <path d="M50 84V40" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-  // воронка и чашка
-  gear: (c) => `
-    <g fill="${c}">
-      <path d="M22 24h56L60 56H40z"/>
-      <rect x="38" y="58" width="24" height="6" rx="3"/>
-      <path d="M30 70h40v6a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z"/>
-    </g>
-    <path d="M32 34h36" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>`,
-  // чашка с паром
-  classes: (c) => `
-    <g fill="${c}">
-      <path d="M24 46h46v14a22 22 0 0 1-22 22h-2a22 22 0 0 1-22-22z"/>
-      <path d="M70 52h6a8 8 0 0 1 0 16h-8" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
-      <rect x="18" y="86" width="58" height="4" rx="2"/>
-    </g>
-    <g fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".7">
-      <path d="M38 38c-4-6 4-8 0-14"/><path d="M50 38c-4-6 4-8 0-14"/><path d="M62 38c-4-6 4-8 0-14"/>
-    </g>`,
+    <circle cx="50" cy="50" r="7" fill="${c}"/><circle cx="50" cy="50" r="2.6" fill="${PAPER}"/>`,
+  // деревянная фляга-бочонок на ремне
+  kit: (c) => `
+    <path d="M30 14C30 4 70 4 70 14" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="26" y="22" width="48" height="62" rx="22" fill="${c}"/>
+    <rect x="42" y="14" width="16" height="10" rx="2" fill="${c}"/>
+    <g stroke="${PAPER}" stroke-width="2.4" fill="none" opacity=".9"><path d="M27 42h46M27 66h46"/><path d="M50 26v54" opacity=".5"/></g>`,
+  // свиток с печатью
+  services: (c) => `
+    <rect x="22" y="14" width="56" height="70" rx="3" fill="${c}"/>
+    <g stroke="${PAPER}" stroke-width="3" stroke-linecap="round"><path d="M32 28h36M32 38h36M32 48h26"/></g>
+    <circle cx="62" cy="70" r="11" fill="#a83a34"/><circle cx="62" cy="70" r="6" fill="none" stroke="${PAPER}" stroke-width="2"/>
+    <path d="M56 80l-4 12 10-5 10 5-4-12" fill="#a83a34"/>`,
 };
 
 // имя файла -> [категория, вариант композиции]
 const IMAGES = {
-  'coffee-ethiopia': ['coffee', 0], 'coffee-ethiopia-2': ['coffee', 1], 'coffee-ethiopia-3': ['gear', 2],
-  'coffee-colombia': ['coffee', 0], 'coffee-kenya': ['coffee', 0],
-  'tea-dahongpao': ['tea', 0], 'tea-sencha': ['tea', 0], 'tea-puer': ['tea', 0],
-  'gear-dripper': ['gear', 0], 'gear-grinder': ['gear', 0], 'gear-kettle': ['gear', 0],
-  'class-brew': ['classes', 0], 'class-tea': ['classes', 0], 'class-barista': ['classes', 0],
+  'uniform-buttons': ['uniform', 0], 'uniform-buttons-2': ['uniform', 1], 'uniform-buttons-3': ['uniform', 2],
+  'uniform-stock': ['uniform', 0], 'uniform-coat': ['uniform', 0],
+  'arms-musket': ['arms', 0], 'arms-sabre': ['arms', 0], 'arms-cartridge': ['arms', 0],
+  'kit-flask': ['kit', 0], 'kit-tent': ['kit', 0], 'kit-cookware': ['kit', 0],
+  'service-consult': ['services', 0], 'service-school': ['services', 0], 'service-field': ['services', 0],
 };
 
 function card(name, [category, variant]) {
@@ -75,8 +66,9 @@ function card(name, [category, variant]) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs>
   <rect width="800" height="600" fill="url(#g)"/>
-  <circle cx="${660 - shift}" cy="110" r="150" fill="#fffdf9" opacity=".28"/>
-  <circle cx="${90 + shift}" cy="560" r="190" fill="#fffdf9" opacity=".2"/>
+  <circle cx="${660 - shift}" cy="110" r="150" fill="${PAPER}" opacity=".28"/>
+  <circle cx="${90 + shift}" cy="560" r="190" fill="${PAPER}" opacity=".2"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="${ink}" stroke-width="2" opacity=".25"/>
   <ellipse cx="400" cy="508" rx="190" ry="20" fill="${ink}" opacity=".16"/>
   <g transform="translate(400 300) rotate(${tilt}) scale(4.2) translate(-50 -50)" color="${ink}">${ICONS[category](ink)}</g>
 </svg>
@@ -87,33 +79,32 @@ for (const [name, spec] of Object.entries(IMAGES)) fs.writeFileSync(`${OUT}/${na
 
 // Hero: три композиции для разных экранов (все 16:9)
 const heroWrap = (w, h, inner, id) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
-  <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ead9"/><stop offset="1" stop-color="#dcc3a0"/></linearGradient></defs>
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecf2"/><stop offset="1" stop-color="#a9b6cf"/></linearGradient></defs>
   <rect width="${w}" height="${h}" fill="url(#${id})"/>
-  <circle cx="${w * 0.84}" cy="${h * 0.2}" r="${h * 0.22}" fill="#fffdf9" opacity=".35"/>
-  <circle cx="${w * 0.08}" cy="${h * 0.96}" r="${h * 0.3}" fill="#fffdf9" opacity=".25"/>${inner}
+  <circle cx="${w * 0.84}" cy="${h * 0.2}" r="${h * 0.22}" fill="${PAPER}" opacity=".35"/>
+  <circle cx="${w * 0.08}" cy="${h * 0.96}" r="${h * 0.3}" fill="${PAPER}" opacity=".25"/>${inner}
 </svg>
 `;
-const cup = (x, y, s, ink = '#5a3a22') => `<g transform="translate(${x} ${y}) scale(${s})">
-  <ellipse cx="60" cy="118" rx="64" ry="9" fill="${ink}" opacity=".18"/>
-  <path d="M8 40h100v28a50 50 0 0 1-50 50h0A50 50 0 0 1 8 68z" fill="${ink}"/>
-  <path d="M108 52h10a15 15 0 0 1 0 30h-14" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
-  <rect x="14" y="40" width="88" height="10" rx="5" fill="#8a5a36"/>
-  <g fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" opacity=".5"><path d="M38 28c-8-12 8-16 0-28"/><path d="M60 28c-8-12 8-16 0-28"/><path d="M82 28c-8-12 8-16 0-28"/></g>
+const hat = (x, y, s, ink = '#1f2f57') => `<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="60" cy="74" rx="70" ry="8" fill="${ink}" opacity=".16"/>
+  <path d="M0 64C16 -6 104 -6 120 64C100 44 80 38 60 40C40 38 20 44 0 64z" fill="${ink}"/>
+  <path d="M0 64C20 44 40 38 60 40C80 38 100 44 120 64" fill="none" stroke="#d6b469" stroke-width="3.5"/>
+  <circle cx="60" cy="22" r="8" fill="${PAPER}"/><circle cx="60" cy="22" r="3.4" fill="#a83a34"/>
 </g>`;
-const kettle = (x, y, s, ink = '#2f5d46') => `<g transform="translate(${x} ${y}) scale(${s})">
-  <ellipse cx="62" cy="128" rx="58" ry="8" fill="${ink}" opacity=".18"/>
-  <path d="M20 54h84l-8 66H28z" fill="${ink}"/>
-  <path d="M104 70c26-4 40-20 52-42" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
-  <path d="M30 54a32 32 0 0 1 64 0" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>
-  <rect x="48" y="36" width="28" height="12" rx="6" fill="#fffdf9" opacity=".7"/>
+const sabres = (x, y, s, ink = '#2b3140') => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${ink}" stroke-linecap="round" fill="none">
+  <path d="M10 110L110 10" stroke-width="8"/><path d="M110 110L10 10" stroke-width="8"/>
+  <path d="M4 84l22 22M116 84L94 106" stroke-width="7"/><path d="M-4 124l12-12M124 124l-12-12" stroke-width="11" stroke="#a67c2e"/>
 </g>`;
-const leaf = (x, y, s, rot = 0, ink = '#2f5d46') => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="${ink}" opacity=".9">
-  <path d="M0 0c30-34 70-30 90-8-24 36-62 40-90 8z"/><path d="M-6 8L84 -14" stroke="#fffdf9" stroke-width="3" fill="none"/>
+const drum = (x, y, s, ink = '#7a2a26') => `<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="60" cy="118" rx="62" ry="8" fill="#1c2130" opacity=".16"/>
+  <rect x="6" y="30" width="108" height="80" rx="6" fill="${ink}"/>
+  <ellipse cx="60" cy="30" rx="54" ry="14" fill="#efe9d6" stroke="#8d7b4e" stroke-width="3"/>
+  <path d="M6 48l18 24 18-24 18 24 18-24 18 24 18-24" fill="none" stroke="#efe9d6" stroke-width="3" opacity=".85"/>
+  <path d="M30 6l42 30M96 4L58 36" stroke="#4a3b1e" stroke-width="5" stroke-linecap="round"/>
 </g>`;
-const bean = (x, y, s, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><ellipse cx="0" cy="0" rx="18" ry="26" fill="#5a3a22"/><path d="M-4-22q10 22 0 44" stroke="#f6ead9" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
 
-fs.writeFileSync(`${OUT}/hero-mobile.svg`, heroWrap(640, 360, cup(210, 100, 1.7) + bean(120, 280, 1, -30) + bean(520, 270, 0.8, 40) + leaf(470, 90, 0.8, -20), 'hm'));
-fs.writeFileSync(`${OUT}/hero-tablet.svg`, heroWrap(768, 432, cup(120, 120, 1.7) + kettle(430, 150, 1.5) + bean(60, 360, 1, -30) + bean(700, 340, 0.9, 40) + leaf(560, 70, 0.9, -20), 'ht'));
-fs.writeFileSync(`${OUT}/hero-desktop.svg`, heroWrap(1040, 585, cup(140, 190, 2.1) + kettle(600, 210, 1.8) + leaf(420, 80, 1.1, -15) + leaf(860, 140, 1, 20) + bean(90, 480, 1.2, -30) + bean(470, 500, 1, 30) + bean(930, 470, 1.1, 60), 'hd'));
+fs.writeFileSync(`${OUT}/hero-mobile.svg`, heroWrap(640, 360, hat(180, 96, 2) + drum(70, 180, 0.9) + sabres(440, 110, 1.1), 'hm'));
+fs.writeFileSync(`${OUT}/hero-tablet.svg`, heroWrap(768, 432, hat(70, 100, 2.1) + sabres(470, 90, 1.5) + drum(330, 210, 1.1), 'ht'));
+fs.writeFileSync(`${OUT}/hero-desktop.svg`, heroWrap(1040, 585, hat(100, 160, 3) + sabres(660, 130, 2) + drum(460, 300, 1.5), 'hd'));
 
 console.log('Заглушки готовы:', fs.readdirSync(OUT).length, 'файлов в', OUT);

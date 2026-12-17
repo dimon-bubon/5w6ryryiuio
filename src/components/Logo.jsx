@@ -1,7 +1,7 @@
 import { Link } from '../router';
 import { SITE } from '../data/site';
 
-// Знак — лист ольхи: две дуги и черешок. Рисуется линиями цвета текста, поэтому подстраивается под тему.
+// Знак — треуголка с кокардой. Рисуется линиями, цвет берёт из темы.
 export function LogoMark({ size = 28 }) {
   return (
     <svg
@@ -17,9 +17,9 @@ export function LogoMark({ size = 28 }) {
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M16 28V12" />
-      <path d="M16 14C8 14 4 9 4 4c8 0 12 4 12 10z" />
-      <path d="M16 20c7 0 11-4 12-10-8 0-12 4-12 10z" />
+      <path d="M3 22C5 13 10 8 16 12c6-4 11 1 13 10-5-3-9-3-13 0-4-3-8-3-13 0z" />
+      <circle cx="16" cy="17" r="2" />
+      <path d="M6 27h20" />
     </svg>
   );
 }

@@ -7,6 +7,7 @@ import CartControl from './CartControl';
 import { RatingValue, Stars } from './Rating';
 import ResponsiveImage, { SIZES } from './ResponsiveImage';
 import Stock from './Stock';
+import { CompareButton, FavoriteButton } from './WishlistButtons';
 
 // Карточка товара.
 // orderMode="dialog" — «Заказать» открывает модальное окно (главная страница);
@@ -23,6 +24,11 @@ export default function ProductCard({ product, orderMode = 'dialog', headingLeve
   return (
     <article className={`product-card${modifier}`}>
       {badge && <span className={`product-card__badge product-card__badge--${badge.type}`}>{badge.text}</span>}
+
+      <div className="product-card__wish">
+        <FavoriteButton product={product} />
+        <CompareButton product={product} />
+      </div>
 
       <div className="product-card__media">
         <ResponsiveImage

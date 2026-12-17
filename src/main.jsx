@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { OrderDialogProvider } from './context/OrderDialogContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { WishlistProvider } from './context/WishlistContext';
 import { ToastProvider } from './context/ToastContext';
 import { products } from './data/products';
 import { runProductDemo } from './utils/productDemo';
@@ -26,9 +27,11 @@ createRoot(document.getElementById('root')).render(
         <ToastProvider>
           <AuthProvider>
             <CartProvider>
-              <OrderDialogProvider>
-                <App />
-              </OrderDialogProvider>
+              <WishlistProvider>
+                <OrderDialogProvider>
+                  <App />
+                </OrderDialogProvider>
+              </WishlistProvider>
             </CartProvider>
           </AuthProvider>
         </ToastProvider>

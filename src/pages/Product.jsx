@@ -7,6 +7,7 @@ import { ScrollLink } from '../components/Links';
 import { RatingValue, Stars } from '../components/Rating';
 import ResponsiveImage, { SIZES } from '../components/ResponsiveImage';
 import Stock from '../components/Stock';
+import { CompareButton, FavoriteButton } from '../components/WishlistButtons';
 import { useAuth } from '../context/AuthContext';
 import { useOrderDialog } from '../context/OrderDialogContext';
 import { categoryLabel, getProduct } from '../data/products';
@@ -39,19 +40,19 @@ function ProductView({ product }) {
   const isService = product.kind === 'service';
   const savings = calcSavings(product.price, product.oldPrice);
 
-  // Условия зависят от того, что мы продаём: услугу, посуду или продукты (кофе и чай)
+  // Условия зависят от того, что мы продаём: услугу, снаряжение или обмундирование
   const conditions = isService
     ? [
-        ['Формат', 'очно, в нашем зале'],
+        ['Формат', 'по договорённости: в мастерской или на площадке'],
         ['Адрес', SITE.address],
         ['Оплата', 'на месте или онлайн'],
-        ['Перенос', 'не позднее чем за 24 часа'],
+        ['Перенос', 'не позднее чем за 48 часов'],
       ]
     : [
         ['Доставка', 'отправка в течение двух дней'],
         ['Самовывоз', SITE.address],
         ['Оплата', 'при получении или онлайн'],
-        ['Возврат', product.category === 'gear' ? 'в течение 14 дней' : 'при браке — замена или возврат денег'],
+        ['Возврат', product.custom ? 'пошив по меркам не возвращается; при браке — переделка' : 'в течение 14 дней'],
       ];
 
   const specs = [
@@ -113,6 +114,11 @@ function ProductView({ product }) {
               {isService ? 'Записаться' : 'Заказать'}
             </button>
             <Link className="button button--secondary" to="/contacts">Задать вопрос</Link>
+          </div>
+
+          <div className="product__wish">
+            <FavoriteButton product={product} withLabel />
+            <CompareButton product={product} withLabel />
           </div>
 
           <aside className="product__aside" aria-labelledby="delivery-title">

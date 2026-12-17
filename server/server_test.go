@@ -25,7 +25,7 @@ func newTestServer(t *testing.T) (*httptest.Server, *http.Client) {
 	t.Helper()
 
 	siteDir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(siteDir, "index.html"), []byte("<h1>Ольха</h1>"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(siteDir, "index.html"), []byte("<h1>По стопам истории</h1>"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(siteDir, "secret.txt"), []byte("секрет"), 0o644); err != nil {
@@ -138,7 +138,7 @@ func TestCalcDiscount(t *testing.T) {
 		percent  int
 		savings  int
 	}{
-		{"Колумбия Уила: 890 вместо 1090", 890, 1090, 18, 200},
+		{"Галстук шейный: 890 вместо 1090", 890, 1090, 18, 200},
 		{"Шу Пуэр: 1890 вместо 2190", 1890, 2190, 14, 300},
 		{"старой цены нет", 990, 0, 0, 0},
 		{"цена не изменилась", 1200, 1200, 0, 0},
@@ -338,10 +338,10 @@ func TestOrderFlow(t *testing.T) {
 	ts, client := newTestServer(t)
 	register(t, client, ts.URL, "buyer@example.com")
 
-	// Заказ 1: Эфиопия 990 × 2 + Колумбия 890 × 1 (старая цена 1090). В запросе подсунута цена 1 руб. — сервер её игнорирует.
+	// Заказ 1: Пуговицы 990 × 2 + галстук 890 × 1 (старая цена 1090). В запросе подсунута цена 1 руб. — сервер её игнорирует.
 	status, body := call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(
-		map[string]any{"id": "coffee-ethiopia", "qty": 2, "price": 1},
-		map[string]any{"id": "coffee-colombia", "qty": 1},
+		map[string]any{"id": "uniform-buttons", "qty": 2, "price": 1},
+		map[string]any{"id": "uniform-stock", "qty": 1},
 	))
 	if status != http.StatusCreated {
 		t.Fatalf("заказ 1: код %d, ответ %v", status, body)
@@ -359,8 +359,8 @@ func TestOrderFlow(t *testing.T) {
 	}
 	t.Log("✓ лояльность: уровень Базовый, 86 бонусов, до «Серебряный» осталось 7130 руб.")
 
-	// Заказ 2 на 7980 руб. (чайник × 2) уже по ставке Базового уровня, но переводит покупателя на Серебряный
-	status, body = call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(map[string]any{"id": "gear-kettle", "qty": 2}))
+	// Заказ 2 на 7980 руб. (лядунка × 2) уже по ставке Базового уровня, но переводит покупателя на Серебряный
+	status, body = call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(map[string]any{"id": "arms-cartridge", "qty": 2}))
 	if status != http.StatusCreated || num(get(body, "order", "total")) != 7980 || num(get(body, "order", "points")) != 239 ||
 		num(get(body, "order", "number")) != 1002 {
 		t.Fatalf("заказ 2: код %d, ответ %v", status, get(body, "order"))
@@ -398,7 +398,7 @@ func TestOrderFlow(t *testing.T) {
 func TestGuestOrder(t *testing.T) {
 	ts, client := newTestServer(t)
 
-	status, body := call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(map[string]any{"id": "tea-sencha", "qty": 1}))
+	status, body := call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(map[string]any{"id": "kit-flask", "qty": 1}))
 	if status != http.StatusCreated || num(get(body, "order", "total")) != 760 || num(get(body, "order", "points")) != 0 || str(get(body, "order", "userId")) != "" {
 		t.Fatalf("заказ гостя: код %d, ответ %v", status, get(body, "order"))
 	}
@@ -429,18 +429,18 @@ func TestOrderValidation(t *testing.T) {
 
 	bad("пустой заказ", orderPayload())
 	bad("неизвестный товар", orderPayload(map[string]any{"id": "no-such-product", "qty": 1}))
-	bad("количество 0", orderPayload(map[string]any{"id": "tea-sencha", "qty": 0}))
-	bad("количество 21", orderPayload(map[string]any{"id": "tea-sencha", "qty": 21}))
+	bad("количество 0", orderPayload(map[string]any{"id": "kit-flask", "qty": 0}))
+	bad("количество 21", orderPayload(map[string]any{"id": "kit-flask", "qty": 21}))
 	bad("одна позиция дважды, сумма больше 20", orderPayload(
-		map[string]any{"id": "tea-sencha", "qty": 15},
-		map[string]any{"id": "tea-sencha", "qty": 15},
+		map[string]any{"id": "kit-flask", "qty": 15},
+		map[string]any{"id": "kit-flask", "qty": 15},
 	))
 
-	wrongPhone := orderPayload(map[string]any{"id": "tea-sencha", "qty": 1})
+	wrongPhone := orderPayload(map[string]any{"id": "kit-flask", "qty": 1})
 	wrongPhone["contact"] = map[string]any{"name": "Иван", "email": "ivan@example.com", "phone": "89001234567"}
 	bad("телефон без маски", wrongPhone)
 
-	noAddress := orderPayload(map[string]any{"id": "tea-sencha", "qty": 1})
+	noAddress := orderPayload(map[string]any{"id": "kit-flask", "qty": 1})
 	noAddress["address"] = ""
 	bad("доставка без адреса", noAddress)
 
@@ -475,17 +475,17 @@ func TestProducts(t *testing.T) {
 	}
 	found := false
 	for _, product := range list {
-		if product.ID == "coffee-colombia" {
+		if product.ID == "uniform-stock" {
 			found = true
 			if product.DiscountPercent != 18 || product.Savings != 200 {
-				t.Errorf("Колумбия: скидка %d%%, экономия %d", product.DiscountPercent, product.Savings)
+				t.Errorf("Галстук: скидка %d%%, экономия %d", product.DiscountPercent, product.Savings)
 			}
 		}
 	}
 	if !found {
-		t.Error("в каталоге нет coffee-colombia")
+		t.Error("в каталоге нет uniform-stock")
 	}
-	t.Logf("✓ каталог: %d позиций, у «Колумбия Уила» скидка 18 %% (экономия 200 руб.)", len(list))
+	t.Logf("✓ каталог: %d позиций, у «Галстук шейный» скидка 18 %% (экономия 200 руб.)", len(list))
 }
 
 func TestChat(t *testing.T) {
@@ -535,7 +535,7 @@ func TestChat(t *testing.T) {
 	}
 
 	register(t, client, ts.URL, "chat@example.com")
-	call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(map[string]any{"id": "tea-sencha", "qty": 1}))
+	call(t, client, http.MethodPost, ts.URL+"/api/orders", orderPayload(map[string]any{"id": "kit-flask", "qty": 1}))
 	text, _ = ask("Где мой заказ?", "")
 	if !strings.Contains(text, "№1001") {
 		t.Errorf("статус заказа покупателю: %q", text)

@@ -1,5 +1,5 @@
 /* ===============================
-   Фирменный стиль «Ольхи»
+   Фирменный стиль «По стопам истории»
    Шрифты, логотип, подвал, плитки категорий, оформление hero и карточек.
    Цвета лежат в переменных (style.css и theme.css), здесь только форма.
    =============================== */
@@ -73,22 +73,85 @@ h2 {
 }
 
 /* ---------- Hero ---------- */
+/* Страницы-справки: спокойная плашка с латунной линией слева */
 .hero {
-  background: linear-gradient(135deg, var(--color-surface-accent), var(--color-surface));
-  border: 1px solid var(--color-border);
+  background: var(--color-surface-accent);
+  border: 0;
+  border-left: 4px solid var(--color-brass);
+}
+
+/* Главная: тёмная панель с двойной латунной рамкой, как на старинном приказе */
+.hero--with-media {
+  position: relative;
+  color: var(--hero-text);
+  background: var(--hero-bg);
+  border: 1px solid var(--color-brass);
+}
+
+.hero--with-media::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  border: 1px solid rgb(214 180 105 / 0.45);
+}
+
+.hero--with-media .hero__title {
+  color: var(--hero-text);
+  letter-spacing: -0.015em;
+}
+
+.hero--with-media p {
+  color: rgb(241 238 227 / 0.88);
+}
+
+.hero--with-media .hero__media {
+  outline: 1px solid rgb(214 180 105 / 0.6);
+  outline-offset: 5px;
+  box-shadow: none;
+}
+
+.hero--with-media .button,
+.hero--with-media a.button:hover,
+.hero--with-media a.button:focus-visible {
+  color: #1b1608;
+}
+
+.hero--with-media .button {
+  background-color: var(--hero-accent);
+}
+
+.hero--with-media .button:hover {
+  background-color: #efd9a2;
+}
+
+.hero--with-media .button:focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+.hero--with-media .button.button--secondary {
+  color: var(--hero-text);
+  background-color: transparent;
+  border-color: rgb(241 238 227 / 0.6);
+}
+
+.hero--with-media .button.button--secondary:hover,
+.hero--with-media a.button.button--secondary:hover,
+.hero--with-media a.button.button--secondary:focus-visible {
+  color: var(--hero-text);
+  background-color: rgb(241 238 227 / 0.12);
 }
 
 .hero__eyebrow {
   margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--hero-accent);
 }
 
 .hero__media {
-  box-shadow: 0 12px 32px rgb(38 31 26 / 0.14);
+  box-shadow: none;
 }
 
 .hero__actions {
@@ -110,7 +173,7 @@ h2 {
 @media (hover: hover) {
   .product-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgb(38 31 26 / 0.1);
+    box-shadow: 0 8px 22px rgb(28 33 48 / 0.14);
   }
 }
 
@@ -189,34 +252,105 @@ h2 {
 /* ---------- Контакты ---------- */
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
-  margin: 0 0 var(--space-lg);
+  margin: var(--space-lg) 0;
   padding: 0;
   list-style: none;
 }
 
-.contact-cards li {
-  padding: var(--space-md) var(--space-lg);
+@media (min-width: 640px) {
+  .contact-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+.contact-cards > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 132px;
+  padding: var(--space-lg);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
 
+.contact-cards > li > div {
+  min-width: 0;
+}
+
+.contact-cards__wide {
+  grid-column: 1 / -1;
+}
+
+.contact-cards__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  color: var(--color-muted);
+  background-color: var(--color-surface-accent);
+  border-radius: var(--radius-md);
+}
+
+.contact-cards__icon--accent {
+  color: var(--color-danger);
+}
+
 .contact-cards__label {
   display: block;
   margin-bottom: var(--space-xs);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--color-muted);
 }
 
 .contact-cards__value {
-  font-size: 18px;
+  display: block;
+  font-size: 22px;
   font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .contact-cards a {
   color: var(--color-primary);
+}
+
+/* Соцсети на странице «Контакты» */
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-cards .contact-socials__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+  text-decoration: none;
+  padding: 0 var(--space-lg) 0 var(--space-md);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.contact-cards .contact-socials__link:hover,
+.contact-cards .contact-socials__link:focus-visible {
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background-color: var(--color-primary);
 }
 
 /* ---------- Подвал ---------- */
@@ -239,10 +373,8 @@ h2 {
 .site-footer h2 {
   margin: 0 0 var(--space-sm);
   font-family: var(--font-body);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+  font-size: 17px;
+  color: var(--color-text);
 }
 
 .site-footer ul {
@@ -287,7 +419,60 @@ h2 {
 
 @media (min-width: 768px) {
   .site-footer__inner {
-    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    grid-template-columns: 1.4fr 1fr 1.3fr;
     gap: var(--space-xl);
+  }
+}
+
+/* ---------- Три кампании на главной (даты идут по порядку) ---------- */
+.campaigns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.campaigns__item {
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-brass);
+}
+
+.campaigns__date {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.campaigns__place {
+  margin: var(--space-xs) 0 var(--space-sm);
+  font-size: 26px;
+}
+
+.campaigns__item p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .campaigns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .campaigns__item + .campaigns__item {
+    margin-left: -1px;
+  }
+}
+
+/* Узкие экраны: название в одну строку */
+@media (max-width: 480px) {
+  .site-logo {
+    font-size: 19px;
+    white-space: nowrap;
   }
 }

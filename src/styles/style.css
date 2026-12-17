@@ -72,7 +72,7 @@ header {
   z-index: 100;
   padding: var(--space-sm) var(--space-lg);
   background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 3px double var(--color-brass);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -362,7 +362,7 @@ footer {
 .form-field select:focus-visible,
 .form-field textarea:focus-visible,
 .form-actions button:focus-visible {
-  outline: 2px solid #0057b8;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -399,18 +399,18 @@ footer {
    1. Переменные проекта
    =============================== */
 :root {
-  /* Фирменные цвета «Ольхи»: тёплая бумага, кофе и хвоя */
-  --color-bg: #fffdf9;
-  --color-text: #261f1a;
-  --color-muted: #6a5d52;
-  --color-primary: #2f5d46;
-  --color-primary-dark: #214334;
-  --color-border: #e4dacb;
-  --color-surface: #f7f2ea;
-  --color-surface-accent: #efe6d6;
-  --color-danger: #b3361f;
-  --color-success: #2a6a3b;
-  --color-success-bg: #eaf4ec;
+  /* Фирменные цвета «По стопам истории»: серая бумага штабных карт, мундирный синий, латунь */
+  --color-bg: #f0f1ed;
+  --color-text: #1c2130;
+  --color-muted: #566072;
+  --color-primary: #243b6b;
+  --color-primary-dark: #172a52;
+  --color-border: #cdd1ca;
+  --color-surface: #e7e9e4;
+  --color-surface-accent: #dde2e8;
+  --color-danger: #a3262a;
+  --color-success: #2c6a3e;
+  --color-success-bg: #e3eee5;
   --color-white: #ffffff;
 
   /* Отступы */
@@ -421,17 +421,21 @@ footer {
   --space-xl: 32px;
 
   /* Скругления */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
 
   /* Размеры */
   --container-width: 1100px;
 
   /* Рейтинг, статусы и слои (z-index) */
-  --color-star: #d9822b;
-  --color-star-empty: #e3d8c8;
+  --color-star: #a97a1f;
+  --color-star-empty: #cfd1ca;
   --color-warning: #8a5300;
+  --color-brass: #a67c2e; /* латунь: линии, рамки, акценты */
+  --hero-bg: #1b2a4d; /* тёмная панель на главной */
+  --hero-text: #f1eee3;
+  --hero-accent: #dcc07a;
   --z-to-top: 90; /* ниже шапки (100), выше обычного содержимого */
 }
 
@@ -839,8 +843,7 @@ a.button:focus-visible {
 .product-card__category {
   margin: 0;
   font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--color-muted);
 }
 
@@ -1024,8 +1027,7 @@ a.button:focus-visible {
 .product__category {
   margin: 0;
   font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--color-muted);
 }
 

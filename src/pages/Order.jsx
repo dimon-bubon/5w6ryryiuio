@@ -300,7 +300,7 @@ function OrderForm({ isCartMode, preselected }) {
               </li>
               <li className="steps__item">
                 <h3 className="steps__title">Отправка</h3>
-                <p className="steps__text">Отправляем кофе и чай в течение двух дней.</p>
+                <p className="steps__text">Вещи из наличия отправляем в течение двух дней, пошив обсуждаем отдельно.</p>
               </li>
             </ol>
           </section>

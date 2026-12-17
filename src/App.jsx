@@ -5,7 +5,9 @@ import Account from './pages/Account';
 import Cart from './pages/Cart';
 import Catalog from './pages/Catalog';
 import Contacts from './pages/Contacts';
+import Compare from './pages/Compare';
 import Delivery from './pages/Delivery';
+import Favorites from './pages/Favorites';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Order from './pages/Order';
@@ -21,6 +23,8 @@ export default function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/order" element={<Order />} />
         <Route path="/order/:productId" element={<Order />} />
+        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/compare" element={<Compare />} />
         <Route path="/account" element={<Account />} />
         <Route path="/about" element={<About />} />
         <Route path="/delivery" element={<Delivery />} />

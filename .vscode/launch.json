@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Сервер «Ольха» (F5)",
+      "name": "Сервер «По стопам истории» (F5)",
       "type": "go",
       "request": "launch",
       "mode": "auto",

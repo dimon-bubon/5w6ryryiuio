@@ -1,8 +1,8 @@
 [
   {
-    "id": "coffee-ethiopia",
-    "title": "Эфиопия Иргачеффе, 250 г",
-    "category": "coffee",
+    "id": "uniform-buttons",
+    "title": "Пуговицы мундирные, латунь, 24 шт.",
+    "category": "uniform",
     "price": 990,
     "oldPrice": 0,
     "kind": "product",
@@ -10,9 +10,9 @@
     "leadTime": ""
   },
   {
-    "id": "coffee-colombia",
-    "title": "Колумбия Уила, 250 г",
-    "category": "coffee",
+    "id": "uniform-stock",
+    "title": "Галстук шейный, чёрный, шерсть",
+    "category": "uniform",
     "price": 890,
     "oldPrice": 1090,
     "kind": "product",
@@ -20,29 +20,49 @@
     "leadTime": ""
   },
   {
-    "id": "coffee-kenya",
-    "title": "Кения Ньери АА, 250 г",
-    "category": "coffee",
-    "price": 1290,
+    "id": "uniform-coat",
+    "title": "Мундир пехотный 1812 года, пошив по мерке",
+    "category": "uniform",
+    "price": 27800,
     "oldPrice": 0,
     "kind": "product",
     "inStock": false,
-    "leadTime": "3–5 дней"
+    "leadTime": "6–8 недель"
   },
   {
-    "id": "tea-dahongpao",
-    "title": "Да Хун Пао, 100 г",
-    "category": "tea",
-    "price": 1190,
+    "id": "arms-musket",
+    "title": "Макет пехотного ружья образца начала XIX века",
+    "category": "arms",
+    "price": 18900,
     "oldPrice": 0,
     "kind": "product",
     "inStock": true,
     "leadTime": ""
   },
   {
-    "id": "tea-sencha",
-    "title": "Сенча Яме, 100 г",
-    "category": "tea",
+    "id": "arms-sabre",
+    "title": "Сабля кавалерийская, клинок без заточки",
+    "category": "arms",
+    "price": 7900,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "arms-cartridge",
+    "title": "Лядунка патронная с перевязью, юфть",
+    "category": "arms",
+    "price": 3990,
+    "oldPrice": 4490,
+    "kind": "product",
+    "inStock": false,
+    "leadTime": "2–3 недели"
+  },
+  {
+    "id": "kit-flask",
+    "title": "Фляга деревянная, 1,2 л",
+    "category": "kit",
     "price": 760,
     "oldPrice": 0,
     "kind": "product",
@@ -50,49 +70,29 @@
     "leadTime": ""
   },
   {
-    "id": "tea-puer",
-    "title": "Шу Пуэр, блин 357 г",
-    "category": "tea",
-    "price": 1890,
-    "oldPrice": 2190,
-    "kind": "product",
-    "inStock": true,
-    "leadTime": ""
-  },
-  {
-    "id": "gear-dripper",
-    "title": "Воронка для пуровера, керамика",
-    "category": "gear",
-    "price": 1790,
+    "id": "kit-tent",
+    "title": "Палатка бивачная, льняной холст, на 4 человека",
+    "category": "kit",
+    "price": 16900,
     "oldPrice": 0,
     "kind": "product",
     "inStock": true,
     "leadTime": ""
   },
   {
-    "id": "gear-grinder",
-    "title": "Ручная кофемолка с жерновами",
-    "category": "gear",
-    "price": 3490,
+    "id": "kit-cookware",
+    "title": "Котелок походный, кованое железо, 3 л",
+    "category": "kit",
+    "price": 2490,
     "oldPrice": 0,
     "kind": "product",
     "inStock": true,
     "leadTime": ""
   },
   {
-    "id": "gear-kettle",
-    "title": "Чайник с гусиной шеей, 0,9 л",
-    "category": "gear",
-    "price": 3990,
-    "oldPrice": 0,
-    "kind": "product",
-    "inStock": false,
-    "leadTime": "3–5 дней"
-  },
-  {
-    "id": "class-brew",
-    "title": "Мастер-класс «Альтернативная заварка»",
-    "category": "classes",
+    "id": "service-consult",
+    "title": "Консультация по аутентичности костюма и снаряжения",
+    "category": "services",
     "price": 2400,
     "oldPrice": 0,
     "kind": "service",
@@ -100,9 +100,9 @@
     "leadTime": ""
   },
   {
-    "id": "class-tea",
-    "title": "Чайная церемония для начинающих",
-    "category": "classes",
+    "id": "service-school",
+    "title": "Школа солдата: строй и ружейные приёмы",
+    "category": "services",
     "price": 1800,
     "oldPrice": 0,
     "kind": "service",
@@ -110,9 +110,9 @@
     "leadTime": ""
   },
   {
-    "id": "class-barista",
-    "title": "Курс «Домашний бариста»",
-    "category": "classes",
+    "id": "service-field",
+    "title": "Полевая мастерская на фестивале",
+    "category": "services",
     "price": 9800,
     "oldPrice": 0,
     "kind": "service",
