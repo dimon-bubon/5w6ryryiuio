@@ -1358,7 +1358,10 @@
 /* ---------- Яндекс Карта ---------- */
 .ymap__frame {
   position: relative;
+<<<<<<< HEAD
   width: 100%;
+=======
+>>>>>>> 33b54df94993848eb6c9581bbd24d2a82b99dbe3
   aspect-ratio: 16 / 9;
   min-height: 280px;
   overflow: hidden;
@@ -1384,7 +1387,11 @@
 
 @media (max-width: 639px) {
   .ymap__frame {
+<<<<<<< HEAD
     aspect-ratio: auto;
     height: 320px;
+=======
+    aspect-ratio: 4 / 3;
+>>>>>>> 33b54df94993848eb6c9581bbd24d2a82b99dbe3
   }
 }

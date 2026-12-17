@@ -2,7 +2,10 @@ import { Link } from '../router';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { AnchorLink } from '../components/Links';
 import YandexMap from '../components/YandexMap';
+<<<<<<< HEAD
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, TelegramIcon, VkIcon, YoutubeIcon } from '../components/Icons';
+=======
+>>>>>>> 33b54df94993848eb6c9581bbd24d2a82b99dbe3
 import { SITE } from '../data/site';
 
 const SOCIAL_ICONS = { vk: VkIcon, telegram: TelegramIcon, youtube: YoutubeIcon };
